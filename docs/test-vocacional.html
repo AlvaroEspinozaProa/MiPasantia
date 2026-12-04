@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Test vocacional · MiPasantia</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+        <a class="brand" href="index.html">Mi<span>Pasantia</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion-principal">Menú <span aria-hidden="true">☰</span></button>
+        <nav id="navegacion-principal" aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="explorar.html">Explorar</a>
+            <a href="foro.html">Foro</a>
+            <a href="test-vocacional.html">Test vocacional</a>
+            
+                
+            
+        </nav>
+    </header>
+
+    <main class="page" id="contenido" tabindex="-1">
+        
+        
+            
+        
+        
+<section class="page-intro">
+    <p class="eyebrow">Orientación vocacional</p>
+    <h1>Descubrí qué te interesa.</h1>
+    <p>Respondé 30 preguntas sobre tus intereses y explorá áreas de estudio que podrían gustarte.</p>
+    <p class="meta">Es una herramienta orientativa, no una evaluación profesional. Tus respuestas no se guardan.</p>
+</section>
+<section class="quiz-card" id="test-vocacional">
+    <noscript>Activá JavaScript para completar el test.</noscript>
+    <div id="quiz" hidden>
+        <div class="quiz-progress"><span id="contador"></span><span id="porcentaje"></span></div>
+        <progress id="progreso" max="30" value="0" aria-label="Progreso del test"></progress>
+        <h2 id="pregunta" tabindex="-1"></h2>
+        <div class="actions"><button class="button" type="button" id="si">Sí, me interesa</button><button class="button quiz-no" type="button" id="no">No por ahora</button></div>
+    </div>
+    <div id="resultado" hidden aria-live="polite">
+        <p class="eyebrow">Tu resultado</p>
+        <h2>Áreas para explorar</h2>
+        <p id="resumen"></p>
+        <div id="ranking" class="quiz-ranking"></div>
+        <button class="button" type="button" id="reiniciar">Hacer el test de nuevo</button>
+    </div>
+</section>
+<script src="static/js/test-vocacional.js" defer></script>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>MiPasantia · Experiencias que ayudan a elegir.</p>
+    </footer>
+    <script src="static/js/main.js"></script>
+</body>
+</html>

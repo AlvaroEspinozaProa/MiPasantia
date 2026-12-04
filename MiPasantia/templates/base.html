@@ -7,14 +7,18 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
         <a class="brand" href="{{ url_for('index') }}">Mi<span>Pasantia</span></a>
-        <nav aria-label="Navegación principal">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion-principal">Menú <span aria-hidden="true">☰</span></button>
+        <nav id="navegacion-principal" aria-label="Navegación principal">
             <a href="{{ url_for('index') }}">Inicio</a>
             <a href="{{ url_for('explorar') }}">Explorar</a>
             <a href="{{ url_for('foro') }}">Foro</a>
             <a href="{{ url_for('test_vocacional') }}">Test vocacional</a>
-            {% if session.get("usuario_id") %}
+            {% if static_site %}
+                {# Las funciones de cuenta requieren el servidor Flask. #}
+            {% elif session.get("usuario_id") %}
                 <a href="{{ url_for('publicar') }}">Publicar</a>
                 <span class="user-name">Hola, {{ session.get("nombre") }}</span>
                 <form class="logout-form" action="{{ url_for('logout') }}" method="post">
@@ -27,7 +31,7 @@
         </nav>
     </header>
 
-    <main class="page">
+    <main class="page" id="contenido" tabindex="-1">
         {# Los mensajes explican el resultado de formularios y accesos. #}
         {% with mensajes = get_flashed_messages(with_categories=true) %}
             {% for tipo, mensaje in mensajes %}

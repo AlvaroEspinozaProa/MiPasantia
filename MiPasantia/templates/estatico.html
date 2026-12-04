@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }} · MiPasantia{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <p class="eyebrow">Comunidad MiPasantia</p>
+    <h1>{{ titulo }}</h1>
+    <p>{{ mensaje }}</p>
+    <a class="button" href="{{ url_for('test_vocacional') }}">Explorar el test vocacional</a>
+</section>
+{% endblock %}

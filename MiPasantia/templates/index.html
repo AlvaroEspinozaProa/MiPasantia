@@ -13,6 +13,13 @@
     </div>
 </section>
 
+{% if static_site %}
+<section class="page-intro">
+    <h2>Una versión para conocer MiPasantia</h2>
+    <p>El test vocacional está disponible en esta página. Las cuentas, el foro y las publicaciones requieren un servidor y no están disponibles en esta versión.</p>
+    <a class="button" href="{{ url_for('test_vocacional') }}">Hacer el test vocacional</a>
+</section>
+{% else %}
 <section class="section-heading">
     <div>
         <h2>Últimas experiencias</h2>
@@ -41,5 +48,6 @@
     <h2>Todavía no hay experiencias publicadas.</h2>
     <p>La primera publicación puede abrir una conversación útil para otros estudiantes.</p>
 </section>
+{% endif %}
 {% endif %}
 {% endblock %}
